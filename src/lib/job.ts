@@ -87,3 +87,6 @@ export type BrowseJobsFilters = {
   location: string;
   isRemote: boolean;
 };
+
+
+export type UserRole = "seeker" | "admin" | "recruiter";

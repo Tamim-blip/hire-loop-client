@@ -53,13 +53,20 @@ export default function PostJob() {
   const [isRemote, setIsRemote] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const {data : session } =  useSession()
+  const { data: session, isPending } = useSession()
 
   const user = session?.user
 
    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
+    if (!user?.id) {
+      toastError(
+        "Session not ready",
+        "We couldn't identify your account yet. Please wait a moment and try again."
+      );
+      return;
+    }
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -86,11 +93,11 @@ export default function PostJob() {
 
     try {
       setIsSubmitting(true);
-      const premiumUser = await getPremiumUser(user?.id ?? "")
+      const premiumUser = await getPremiumUser(user.id)
 
-      const jobCount = await getRecruiterJobCount(`recruiterId=${user?.id}`)
+      const jobCount = await getRecruiterJobCount(`recruiterId=${user.id}`)
 
-      if( !premiumUser.premium  && jobCount.count > 5){
+      if (!premiumUser?.premium && jobCount.count > 5) {
         router.push('/payment')
         return
       }
@@ -389,7 +396,7 @@ export default function PostJob() {
         <Button
           type="submit"
           form="post-job-form"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isPending || !user?.id}
           className="h-10 shrink-0 bg-[#5c53fe] px-4 text-white hover:bg-[#6f67ff]"
         >
           {isSubmitting ? "Publishing..." : "Publish Job"}

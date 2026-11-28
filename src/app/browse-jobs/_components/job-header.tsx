@@ -42,7 +42,7 @@ const JobHeader = ({data} : {data : ApiJob}) => {
         try {
             const applicationcount = await getApplicationsCount(`userId=${user.id}`)
             const premiumUser = await getPremiumUser(user.id)
-            console.log(premiumUser)
+          
 
             if( !premiumUser.premium && applicationcount.count > 10){
               toastError(

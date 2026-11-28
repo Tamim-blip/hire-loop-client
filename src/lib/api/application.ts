@@ -1,13 +1,14 @@
 import type { JobApplication } from "@/lib/application";
+import { fetchApi } from "../core/server";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export async function getApplications(
   query = "",
 ): Promise<JobApplication[]> {
-  const res = await fetch(`${BASE_URL}/applications?${query}`, {
-    cache: "no-store",
-  });
+
+  const api = `${BASE_URL}/applications?${query}`
+  const res = await fetchApi(api)
 
   if (!res.ok) {
     throw new Error("Failed to load applications");

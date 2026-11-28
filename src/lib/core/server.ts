@@ -1,6 +1,9 @@
-
+"use server"
 import { headers } from "next/headers";
 import { auth } from "../auth";
+import { redirect } from "next/navigation";
+
+
 
 export async function getSession () {
 
@@ -9,4 +12,59 @@ export async function getSession () {
     })
 
     return session
+}
+
+
+ export const getToken = async() => {
+
+    const session = await getSession()
+
+    if(!session || !session?.session?.token){
+        redirect('/unauthorized')
+    }
+
+    return session?.session?.token
+}
+
+
+export const fetchApi = async(api : string) => {
+
+    const token = await getToken()
+
+    const res = await fetch(api, {
+        headers :{
+            authorization : `Bearer ${token}`
+        }
+    })
+
+    return res
+}
+
+
+export const protectedMutation = async(api : string, method : string, data : unknown ) => {
+
+    const token = await getToken()
+
+    const res = await fetch(api, {
+        method : method,
+        headers : {
+            "Content-Type" :"application/json",
+            authorization : `Bearer ${token}`
+        },
+        body : data ? JSON.stringify(data) : null
+    })
+
+    return res
+
+}
+
+
+export const requirRole = async(role : string) => {
+
+    const session = await getSession()
+
+    if(!session || session?.user?.role !== role){
+        redirect('/unauthorized')
+    }
+
 }

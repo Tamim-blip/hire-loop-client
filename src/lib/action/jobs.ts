@@ -1,22 +1,19 @@
 "use server"
 
 import type { ApplicationFormData, JobFormData } from "@/lib/job"
+import { protectedMutation } from "../core/server"
+
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 
 export default async function postJob(data: JobFormData) {
-    const res = await fetch(`${BASE_URL}/jobs`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-    })
 
+    const api = `${BASE_URL}/jobs`
+
+    const res = await protectedMutation(api, "POST", data)
     if (!res.ok) {
         throw new Error("Failed to publish job")
     }
-
     return res.json()
 }
 
@@ -61,13 +58,12 @@ export default async function postJob(data: JobFormData) {
 
  export async function postApplication (data: ApplicationFormData) {
 
-    const res = await fetch(`${BASE_URL}/applications`, {
-        method : "POST",
-        headers : {
-            "Content-Type" : "application/json"
-        },
-        body : JSON.stringify(data)
-    })
+
+    const api = `${BASE_URL}/applications`
+
+    const res = await protectedMutation(api, "POST", data)
+
+    
 
     if (!res.ok) {
         throw new Error("Failed to submit application")

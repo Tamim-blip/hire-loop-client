@@ -11,10 +11,10 @@ import {
   TextField,
   ToggleButton,
 } from "@heroui/react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ImagePlus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -44,7 +44,6 @@ const selectTriggerClassName =
 const ROLES = [
   { value: "seeker", label: "Job Seeker" },
   { value: "recruiter", label: "Recruiter" },
-  { value: "admin", label: "Admin" },
 ] as const;
 
 type Role = (typeof ROLES)[number]["value"];
@@ -56,7 +55,16 @@ type Role = (typeof ROLES)[number]["value"];
 export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<Role>("seeker");
+  const [imageFile, setImageFile] = useState<File | null>(null);
   const router = useRouter();
+
+  /**
+   * Keeps the selected file in local state so the upload logic can be wired up
+   * later. No upload request is made here yet.
+   */
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    setImageFile(event.target.files?.[0] ?? null);
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,6 +125,35 @@ export function SignUpForm() {
       <AuthDivider />
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {/* Profile picture */}
+        <div className={fieldWrapperClassName}>
+          <span className={labelClassName}>Profile Picture</span>
+          <label
+            htmlFor="image"
+            className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/5 px-3.5 py-3 transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-within:border-[#5c53fe]"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/60">
+              <ImagePlus className="size-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm text-white/80">
+                {imageFile?.name ?? "Choose a profile photo"}
+              </span>
+              <span className={hintClassName}>
+                JPG, PNG or WebP. Optional.
+              </span>
+            </span>
+            <input
+              id="image"
+              name="image"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="sr-only"
+              onChange={handleImageChange}
+            />
+          </label>
+        </div>
+
         {/* Name */}
         <TextField
           isRequired

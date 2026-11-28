@@ -1,9 +1,11 @@
+
+
 import type { ApiJob } from "@/lib/job";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export async function getJobs(query = ''): Promise<ApiJob[]> {
-  const res = await fetch(`${BASE_URL}/jobs?${query}`, { cache: "no-store" });
+  const res = await fetch(`${BASE_URL}/jobs?${query}`, );
 
   if (!res.ok) {
     throw new Error("Failed to load jobs");

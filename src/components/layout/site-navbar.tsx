@@ -31,22 +31,9 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "cn";
 import { signOut, useSession } from "@/lib/auth-client";
+import { getInitials } from "@/lib/user";
 import { toastError, toastSuccess } from "@/lib/toast";
 import { useRouter } from "next/navigation";
-
-
-
-function getInitials(name?: string | null) {
-  return (
-    name
-      ?.split(" ")
-      .filter(Boolean)
-      .map((part) => part[0])
-      .slice(0, 2)
-      .join("")
-      .toUpperCase() || "U"
-  );
-}
 
 
 
