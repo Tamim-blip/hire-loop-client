@@ -1,4 +1,5 @@
 import { paymentVerify, recruiterPaymentVerify } from '@/lib/action/payment'
+import { BackLink } from '@/components/layout/back-link'
 import { getSession } from '@/lib/core/server'
 import { stripe } from '@/lib/stripe'
 import { ArrowRight, CheckCircle2, Mail } from 'lucide-react'
@@ -67,7 +68,10 @@ if(user?.role === "seeker"){
 
     return (
      <section className="flex min-h-[70vh] items-center justify-center px-4 py-12">
-  <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+  <div className="w-full max-w-lg">
+    <BackLink useHistory={false} label="Back to home" className="mb-4" />
+
+    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
     {/* Success Header */}
     <div className="flex flex-col items-center px-6 pt-10 pb-8 text-center">
       <div className="mb-5 flex size-20 items-center justify-center rounded-full bg-emerald-500/10">
@@ -137,6 +141,7 @@ if(user?.role === "seeker"){
         Thank you for choosing HireLoop.
       </p>
     </div>
+  </div>
   </div>
 </section>
     )

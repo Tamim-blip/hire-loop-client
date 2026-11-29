@@ -37,7 +37,7 @@ export function UserRoleToggle({ user }: UserRoleToggleProps) {
     setIsUpdating(true);
 
     try {
-      await updateUserRole(user.id, role);
+      await updateUserRole(user._id, role);
 
       toastSuccess(
         "Role updated",

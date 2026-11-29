@@ -185,6 +185,7 @@ function DesktopNav() {
 
           <Button
             render={<Link href="/sign-up" />}
+            nativeButton={false}
             className="h-10 rounded-full bg-violet-600 px-6 text-white shadow-lg shadow-violet-600/20 transition-colors hover:bg-violet-500 hover:shadow-violet-500/30"
           >
             Get Started
@@ -329,6 +330,7 @@ function MobileNav() {
             <>
               <Button
                 render={<Link href="/sign-in" />}
+                nativeButton={false}
                 variant="ghost"
                 className="h-10 justify-center text-violet-400 hover:bg-violet-400/10 hover:text-violet-300"
               >
@@ -336,6 +338,7 @@ function MobileNav() {
               </Button>
               <Button
                 render={<Link href="/sign-up" />}
+                nativeButton={false}
                 className="h-10 rounded-full bg-violet-600 text-white hover:bg-violet-500"
               >
                 Get Started

@@ -16,6 +16,7 @@ export function ApplicationPageHeader({ job }: ApplicationPageHeaderProps) {
         variant="ghost"
         size="sm"
         render={<Link href="/dashboard/recruiter/jobs" />}
+        nativeButton={false}
         className="-ml-2 text-muted-foreground"
       >
         <ArrowLeft className="size-4" />

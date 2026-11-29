@@ -66,6 +66,7 @@ import { useRouter } from "next/navigation";
         render={
           <Link href={`/dashboard/recruiter/jobs/${job.id}/edit`} />
         }
+        nativeButton={false}
       >
         <Pencil className="size-3.5" />
         Update
@@ -79,6 +80,7 @@ import { useRouter } from "next/navigation";
         render={
           <Link href={`/dashboard/recruiter/jobs/${job.id}/application`} />
         }
+        nativeButton={false}
       >
         <Eye />
       </Button>

@@ -18,7 +18,7 @@ export function UsersList({ users }: UsersListProps) {
 
       <div className="mt-6 grid min-w-0 grid-cols-1 gap-3 sm:gap-4 lg:hidden">
         {users.map((user) => (
-          <UserCard key={user.id} user={user} />
+          <UserCard key={user._id} user={user} />
         ))}
       </div>
     </>

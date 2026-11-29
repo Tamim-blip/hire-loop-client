@@ -30,6 +30,7 @@ export function ApplicationsEmptyState() {
         <Button
           variant="outline"
           render={<Link href="/dashboard/recruiter/jobs" />}
+          nativeButton={false}
         >
           Back to jobs
         </Button>

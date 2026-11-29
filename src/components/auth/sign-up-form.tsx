@@ -12,9 +12,10 @@ import {
   ToggleButton,
 } from "@heroui/react";
 import { Eye, EyeOff, ImagePlus } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -56,26 +57,90 @@ export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<Role>("seeker");
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [imageURL, setImageURL] = useState<string | null>(null)
+  const previewUrlRef = useRef<string | null>(null);
   const router = useRouter();
 
+  // Release the last preview URL if the form unmounts with a file selected.
+  useEffect(() => {
+    return () => {
+      if (previewUrlRef.current) {
+        URL.revokeObjectURL(previewUrlRef.current);
+      }
+    };
+  }, []);
+
   /**
-   * Keeps the selected file in local state so the upload logic can be wired up
-   * later. No upload request is made here yet.
+   * Keeps the selected file in local state and builds an object URL so the
+   * chosen image can be previewed. No upload request is made here yet.
    */
-  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
-    setImageFile(event.target.files?.[0] ?? null);
+ async function handleImageChange (event: ChangeEvent<HTMLInputElement>) {
+  const file = event.target.files?.[0] ?? null;
+
+  if (previewUrlRef.current) {
+    URL.revokeObjectURL(previewUrlRef.current);
+    previewUrlRef.current = null;
   }
+
+  if (!file) return;
+
+  const formData = new FormData()
+   formData.append("image", file)
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    toastError("Invalid image", "Please select JPG, PNG or WebP.");
+    setImageFile(null);
+    setImagePreview(null);
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    toastError("Image too large", "Maximum image size is 2MB.");
+    setImageFile(null);
+    setImagePreview(null);
+    event.target.value = "";
+    return;
+  }
+
+  const previewUrl = URL.createObjectURL(file);
+  previewUrlRef.current = previewUrl;
+   setImagePreview(previewUrl);
+   setImageFile(file);
+
+  const imgBB = `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMMAGE_BB_API}`
+
+  const res = await fetch(imgBB, {
+    method : "POST",
+    body : formData
+  })
+
+  const result = await res.json()
+  const imageURL = result.data.url
+  
+  setImageURL(imageURL)
+  
+ 
+}
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
 
+    const image = imageURL
+    // console.log(image)
+
+
     const { data, error } = await signUp.email({
       name: formData.get("name") as string,
       email: formData.get("email") as string,
       password: formData.get("password") as string,
       role,
+      image : image as string
     });
 
     if (error) {
@@ -132,8 +197,18 @@ export function SignUpForm() {
             htmlFor="image"
             className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/5 px-3.5 py-3 transition-colors hover:border-white/25 hover:bg-white/[0.07] focus-within:border-[#5c53fe]"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/60">
-              <ImagePlus className="size-5" aria-hidden="true" />
+            <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/10 text-white/60">
+              {imagePreview ? (
+                <Image
+                  src={imagePreview}
+                  alt="Selected profile photo preview"
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+              ) : (
+                <ImagePlus className="size-5" aria-hidden="true" />
+              )}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm text-white/80">

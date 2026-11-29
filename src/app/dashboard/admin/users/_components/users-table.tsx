@@ -51,7 +51,7 @@ export function UsersTable({ users }: UsersTableProps) {
 
         <TableBody>
           {users.map((user) => (
-            <TableRow key={user.id}>
+            <TableRow key={user._id}>
               <TableCell className="py-3 pl-4">
                 <div
                   className={cn(

@@ -17,7 +17,7 @@ export const USER_ROLE_LABELS: Record<UserRole, string> = {
 
 /** The user fields the admin UI relies on, as returned by better-auth. */
 export type UserRecord = {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   image?: string | null;
@@ -28,7 +28,7 @@ export type UserRecord = {
 
 /** A user prepared for rendering in the admin user-management views. */
 export type ManagedUser = {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   image: string | null;
@@ -79,7 +79,7 @@ function toDate(value?: Date | string | null): Date | null {
 /** Maps a better-auth user into the shape used by the admin UI. */
 export function normalizeUser(user: UserRecord): ManagedUser {
   return {
-    id: user.id,
+    _id: user._id,
     name: user.name?.trim() || "Unnamed user",
     email: user.email,
     image: user.image ?? null,

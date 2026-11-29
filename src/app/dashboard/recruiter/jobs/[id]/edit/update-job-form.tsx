@@ -62,6 +62,7 @@ export function UpdateJobForm({ jobId, job }: UpdateJobFormProps) {
     const value = (name: string) => String(formData.get(name) ?? "");
 
     const updatedJob: JobFormData = {
+      recruiterId: job.recruiterId,
       title: value("title"),
       company: value("company"),
       category: value("category"),

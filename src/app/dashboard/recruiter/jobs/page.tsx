@@ -99,6 +99,7 @@ export default function ManageJobs() {
 
         <Button
           render={<Link href="/dashboard/recruiter/add-job" />}
+          nativeButton={false}
           className="h-10 w-full shrink-0 bg-[#5c53fe] px-4 text-white hover:bg-[#6f67ff] sm:w-auto"
         >
           <Plus className="size-4" />
@@ -139,6 +140,7 @@ async function JobsContent() {
 
         <Button
           render={<Link href="/dashboard/recruiter/add-job" />}
+          nativeButton={false}
           className="mt-4 bg-[#5c53fe] text-white hover:bg-[#6f67ff]"
         >
           <Plus className="size-4" />

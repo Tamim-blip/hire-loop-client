@@ -1,7 +1,7 @@
 'use server'
 
-import { headers } from "next/headers";
-import { auth } from "../auth";
+
+import { fetchApi } from "../core/server";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -9,18 +9,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export const getUsers = async() => {
 
-    const users = await auth.api.listUsers({
-    query: {
-      
-        sortBy: "name", // The field to sort by.
-        sortDirection: "desc", // The direction to sort by.
-     
-    },
-    // This endpoint requires session cookies.
-    headers: await headers(),
-});
+   const res = await fetchApi(`${BASE_URL}/users`)
 
-return users
+return res.json()
 }
 
 export async function getPremiumUser(userId : string){

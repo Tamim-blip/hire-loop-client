@@ -9,6 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { BackLink } from "@/components/layout/back-link";
 import { getOneJob } from "@/lib/api/jobs";
 import JobHeader from "../_components/job-header";
 
@@ -30,6 +31,8 @@ const JobDetails = async ({
   return (
     <main className="min-h-screen bg-[#09090b] px-4 py-8 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
+        <BackLink className="mb-4" />
+
         {/* Job Header */}
       <JobHeader data = {data}></JobHeader>
 

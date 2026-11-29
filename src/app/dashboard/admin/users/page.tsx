@@ -26,7 +26,9 @@ function UsersLoading() {
 
 async function UsersContent() {
   const response = await getUsers();
-  const users: ManagedUser[] = (response.users ?? []).map(normalizeUser);
+
+  const list = Array.isArray(response) ? response : (response.users ?? []);
+  const users: ManagedUser[] = list.map(normalizeUser);
 
   return (
     <>
